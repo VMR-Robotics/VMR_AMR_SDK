@@ -130,6 +130,29 @@ typedef struct {
   double y = 0;     // Current map coordinate system y (meters)
   double theta = 0; // Current map coordinate system angle (radians)
 } VmrPose;
+
+
+// Movement mode
+typedef enum {
+    MOVE_MODE_HEADLESS = -1,   // Headless mode (no specific orientation)
+    MOVE_MODE_FORWARD = 0,     // Forward (default)
+    MOVE_MODE_BACKWARD = 1     // Backward
+} VmrMoveMode;
+
+// Navigation mode
+typedef enum {
+    NAVI_MODE_POINT_TO_POINT = 0,   // Point-to-point navigation (with obstacle avoidance)
+    NAVI_MODE_STRAIGHT_LINE = 1     // Straight line to point (no obstacle avoidance, stop on obstacle only)
+} VmrNaviMode;
+
+typedef struct {
+  VmrPose target_pose; // Target pose for navigation
+  VmrMoveMode move_mode{MOVE_MODE_HEADLESS};
+  bool forbid_rotation_on_start{false};
+  VmrNaviMode navi_mode{NAVI_MODE_POINT_TO_POINT};
+} VmrNavTask;
+
+
 typedef void (*LaserCallback)(const VmrLaserScan &scan);
 typedef void (*LocationCallback)(const VmrLocationInfo &loc_data);
 typedef void (*OdomCallback)(const VmrOdomInfo &odom_data);

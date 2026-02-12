@@ -104,6 +104,14 @@ std::string VMR_changeMap(VMR_Handle handle, const char *map_name);
  * @return Task ID string; empty string indicates failure
  */
 std::string VMR_controlLift(VMR_Handle handle, uint32_t height);
+
+/**
+ * @brief Control Shelf Rotate and return task ID
+ * @param handle SDK handle
+ * @param shelf_rotate_theta Target shelf rotate angle (unit: degree, range 0-360)
+ * @return Task ID string; empty string indicates failure
+ */
+std::string VMR_controlShelfRotate(VMR_Handle handle, float shelf_rotate_theta);
 /**
  * @brief Control light state
  * @param handle SDK handle
@@ -111,13 +119,6 @@ std::string VMR_controlLift(VMR_Handle handle, uint32_t height);
  * @return void
  */
 void VMR_controlLight(VMR_Handle handle, uint32_t light_state);
-/**
- * @brief Manage SDK speed control
- * @param handle SDK handle
- * @param speed_control Enable speed control (true = enable, false = disable)
- * @return Task ID string; empty string indicates failure
- */
-std::string VMR_controlTwist(VMR_Handle handle, bool speed_control);
 /**
  * @brief Start mapping
  * @param handle SDK handle
@@ -154,26 +155,45 @@ void VMR_cancelTask(VMR_Handle handle, const char *task_id);
 /**
  * @brief Issue point-to-point movement task
  * @param handle SDK handle
+ * @param task  NavTask (VmrNavTask type)
+ * @return Task ID string; empty string indicates failure
+ */
+std::string VMR_moveTasks(VMR_Handle handle, VmrNavTask task);
+/**
+ * @brief Issue point-to-point movement task
+ * @param handle SDK handle
  * @param pose Target pose (VmrPose type)
  * @return Task ID string; empty string indicates failure
  */
 std::string VMR_moveTasks(VMR_Handle handle, VmrPose pose);
 
 /**
- * @brief Set maximum speed
+ * @brief Set maximum speed (Deprecated: Use VMR_setSpeedFactor instead)
  * @param handle SDK handle
  * @param speed Maximum speed
  * @return int Result of the operation
+ * @deprecated This function is deprecated. Use VMR_setSpeedFactor instead.
  */
+[[deprecated("Use VMR_setSpeedFactor instead")]]
 int VMR_setMaxSpeed(VMR_Handle handle, double speed);
 
 /**
- * @brief Set maximum acceleration
+ * @brief Set maximum acceleration (Deprecated: Use VMR_setSpeedFactor instead)
  * @param handle SDK handle
  * @param acc Maximum acceleration
  * @return int Result of the operation
+ * @deprecated This function is deprecated. Use VMR_setSpeedFactor instead.
  */
+[[deprecated("Use VMR_setSpeedFactor instead")]]
 int VMR_setMaxAcc(VMR_Handle handle, double acc);
+
+/**
+ * @brief Set speed factor (percentage of max speed)
+ * @param handle SDK handle
+ * @param factor Speed factor (0.0 ~ 1.0, where 1.0 = 100% max speed)
+ * @return int Result of the operation (0: Success, -1: Failure)
+ */
+int VMR_setSpeedFactor(VMR_Handle handle, double factor);
 /**
  * @brief Enable Sdk CtrlSpeed
  * @param handle SDK handle
@@ -183,26 +203,27 @@ int VMR_setMaxAcc(VMR_Handle handle, double acc);
 std::string VMR_enableSdkCtrlSpeed(VMR_Handle handle, bool enable);
 
 /**
- * @brief  Relative movement with combined translation and rotation.
- * * Commands the robot to move a specific distance while simultaneously rotating.
+ * @brief  Perform a relative linear translation along a specific direction.
+ * * For omnidirectional robots, this executes a holonomic translation where the 
+ * chassis orientation remains fixed while the robot moves along the vector 
+ * defined by rotate_angle.
  *
  * @param  handle       SDK handle for the robot instance.
- * @param  move_dist    Translation distance in meters (m). 
- * Positive (+) for forward, Negative (-) for backward.
- * @param  rotate_angle Rotation angle in degrees (deg). 
- * Positive (+) for Left (CCW), Negative (-) for Right (CW).
- * @return std::string  Returns task_id on success, or an error description on failure.
+ * @param  move_dist    Translation distance in meters (m).
+ * @param  rotate_angle The direction of the movement vector in degrees (deg).
+ * 0: Straight Forward, 90: Left, -90: Right.
+ * @return std::string  task_id Returns not empty on success.
  */
 std::string VMR_moveRelative(VMR_Handle handle, float move_dist, float rotate_angle);
 
 /**
- * @brief  In-place rotation (Zero-turn).
- * * The robot rotates to a relative heading without changing its current XY coordinates.
+ * @brief  Perform an in-place rotation to change the robot's heading.
+ * * The robot's XY coordinates remain constant while the chassis rotates.
  *
  * @param  handle       SDK handle for the robot instance.
- * @param  rotate_angle Rotation angle in degrees (deg). 
- * Positive (+) for Left (CCW), Negative (-) for Right (CW).
- * @return std::string  Returns task_id on success, or an error description on failure.
+ * @param  rotate_angle Relative rotation angle in degrees (deg). 
+ * Positive (+) for Left, Negative (-) for Right.
+ * @return std::string  task_id Returns not empty on success
  */
 std::string VMR_rotateInPlace(VMR_Handle handle, float rotate_angle);
 

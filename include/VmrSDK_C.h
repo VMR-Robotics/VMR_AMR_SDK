@@ -420,41 +420,53 @@ void VMR_checkTaskStatus(VMR_Handle handle, const char *task_id, VmrTaskResult_C
 void VMR_cancelTask(VMR_Handle handle, const char *task_id);
 
 /**
- * @brief Set Maximum Speed Limit
+ * @brief Set Maximum Speed Limit (Deprecated: Use VMR_setSpeedFactor instead)
  * @param handle SDK Handle
  * @param speed Max speed (m/s)
  * @return int Operation result
+ * @deprecated This function is deprecated. Use VMR_setSpeedFactor instead.
  */
 int VMR_setMaxSpeed(VMR_Handle handle, double speed);
 
 /**
- * @brief Set Maximum Acceleration Limit
+ * @brief Set Maximum Acceleration Limit (Deprecated: Use VMR_setSpeedFactor instead)
  * @param handle SDK Handle
  * @param acc Max acceleration (m/s^2)
  * @return int Operation result
+ * @deprecated This function is deprecated. Use VMR_setSpeedFactor instead.
  */
 int VMR_setMaxAcc(VMR_Handle handle, double acc);
 
 /**
- * @brief  Relative movement with combined translation and rotation.
- * * Commands the robot to move a specific distance while simultaneously rotating.
+ * @brief Set Speed Factor (Percentage of maximum speed)
+ * @param handle SDK Handle
+ * @param factor Speed factor (0.0 ~ 1.0, where 1.0 = 100% of max speed)
+ * @return int Operation result (0: Success, -1: Failure)
+ * @note This function replaces VMR_setMaxSpeed and VMR_setMaxAcc
+ */
+int VMR_setSpeedFactor(VMR_Handle handle, double factor);
+
+/**
+ * @brief  Perform a relative linear translation along a specific direction.
+ * * For omnidirectional robots, this executes a holonomic translation where the 
+ * chassis orientation remains fixed while the robot moves along the vector 
+ * defined by rotate_angle.
  *
  * @param  handle       SDK handle for the robot instance.
- * @param  move_dist    Translation distance in meters (m). 
- * Positive (+) for forward, Negative (-) for backward.
- * @param  rotate_angle Rotation angle in degrees (deg). 
- * Positive (+) for Left (CCW), Negative (-) for Right (CW).
- * @return std::string  Returns task_id on success, or an error description on failure.
+ * @param  move_dist    Translation distance in meters (m).
+ * @param  rotate_angle The direction of the movement vector in degrees (deg).
+ * 0: Straight Forward, 90: Left, -90: Right.
+ * @return std::string  Returns "OK" on success.
  */
 int VMR_moveRelative(VMR_Handle handle, float move_dist,float rotate_angle, char* out_task_id, int max_len);
 /**
- * @brief  In-place rotation (Zero-turn).
- * * The robot rotates to a relative heading without changing its current XY coordinates.
+ * @brief  Perform an in-place rotation to change the robot's heading.
+ * * The robot's XY coordinates remain constant while the chassis rotates.
  *
  * @param  handle       SDK handle for the robot instance.
- * @param  rotate_angle Rotation angle in degrees (deg). 
- * Positive (+) for Left (CCW), Negative (-) for Right (CW).
- * @return std::string  Returns task_id on success, or an error description on failure.
+ * @param  rotate_angle Relative rotation angle in degrees (deg). 
+ * Positive (+) for Left, Negative (-) for Right.
+ * @return std::string  Returns "OK" on success.
  */
 int VMR_rotateInPlace(VMR_Handle handle,float rotate_angle, char* out_task_id, int max_len);
 
