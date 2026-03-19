@@ -179,7 +179,7 @@ void onExceptionStatus(const VmrRobotException& exception_data) {
     // VMR_registerBatteryCallback(handle, onBatteryStatus);   // 注册电池
     // VMR_registerLiftCallback(handle, onLiftStatus);         // 注册顶升
     // VMR_registerImuCallback(handle,  onImuStatus);       //注册IMU
-    VMR_registerExceptionCallback(handle, onExceptionStatus);  // 注册异常
+    // VMR_registerExceptionCallback(handle, onExceptionStatus);  // 注册异常
 
     std::cout << "回调注册完成，正在监听数据..." << std::endl;
 
@@ -187,15 +187,16 @@ void onExceptionStatus(const VmrRobotException& exception_data) {
     // std::string  task_id;
     // 4. 下发速度控制
     //  开启SDK控制速度
-    //  std::cout <<  VMR_enableSdkCtrlSpeed(handle, true);
+    std::cout <<  VMR_enableSdkCtrlSpeed(handle, true);
     //  std::cout << "\n--- 开始测试速度控制 ---" << std::endl;
-    //  sendForwardTwist(handle, 0.02, 30000); // 以0.02m/s前进3秒
-    //  关闭SDK控制速度
+     sendForwardTwist(handle, -0.02, 300000); // 以0.02m/s前进3秒
+    //  //关闭SDK控制速度
     //  std::cout <<  VMR_enableSdkCtrlSpeed(handle, false);
     //  sleep(1);
     // //----------------------------测试重定位---------------------
     // relocateRobot(handle, 5.97, 9.25, 0.974);
 
+    //std::cout << VMR_changeMap(handle, "diaoyu0101");
     // //---------------------------测试开始建图----------------------------
     //VMR_startMapping(handle,"aaaaaaaatk");
 
@@ -207,16 +208,17 @@ void onExceptionStatus(const VmrRobotException& exception_data) {
     // VMR_changeMap(handle, "test_map1");
 
     // //--------------------------测试下发到点-------------------------------
-    // task_id =  sendMoveTask(handle, 4.82, 0.6, 0);
+    //auto task_id =  sendMoveTask(handle, 4.82, 0.6, 0);
     // int task_result = WaitTaskFinished(handle, task_id);
 
     //--------------------------测试定距移动-------------------------------
-    // task_id = VMR_moveRelative(handle, -0.2, 0.0);
+    //auto task_id = VMR_moveRelative(handle, 1, 0.0);
     sleep(1);
+    //VMR_cancelTask(handle, task_id.c_str());
     // int task_result = WaitTaskFinished(handle, task_id);
     //--------------------------测试原地旋转-------------------------------
-    //  task_id =  VMR_rotateInPlace(handle, -90.0);
-    // int task_result = WaitTaskFinished(handle, task_id);
+    //auto  task_id =  VMR_controlShelfRotate(handle, -90.0);
+    //int task_result = WaitTaskFinished(handle, task_id);
     //  6. 销毁资源
     // VmrNavTask task;
     // task.target_pose.x = 4.82;

@@ -13,10 +13,10 @@ include_directories(
         )
 
 add_executable(demo demo.cpp)
-target_link_libraries(demo ${CMAKE_SOURCE_DIR}/../../lib/arm64/libvmr_sdk.so)
+target_link_libraries(demo ${CMAKE_SOURCE_DIR}/../../lib/arm64/22.04/libvmr_sdk.so)
 
 add_executable(demo_en demo_en.cpp)
-target_link_libraries(demo_en ${CMAKE_SOURCE_DIR}/../../lib/arm64/libvmr_sdk.so)
+target_link_libraries(demo_en ${CMAKE_SOURCE_DIR}/../../lib/arm64/22.04/libvmr_sdk.so)
 # 设置库的输出目录
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/output)
 
