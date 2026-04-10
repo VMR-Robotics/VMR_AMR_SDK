@@ -161,7 +161,7 @@ void onExceptionStatus(const VmrRobotException& exception_data) {
 
   int main() {
     std::cout << "正在初始化 SDK..." << std::endl;
-    int init_res = VMR_init("/home/yankun/code/SDK/config/vmr_sdk.ini");
+    int init_res = VMR_init("192.168.22.248", 9001,"/home/yankun/code/SDK/examples/C++/build/vmr_sdk.log");
     std::cout << "init_res:" << init_res << std::endl;
 
     if (init_res != 0) {
@@ -187,9 +187,9 @@ void onExceptionStatus(const VmrRobotException& exception_data) {
     // std::string  task_id;
     // 4. 下发速度控制
     //  开启SDK控制速度
-    std::cout <<  VMR_enableSdkCtrlSpeed(handle, true);
+    // std::cout <<  VMR_enableSdkCtrlSpeed(handle, true);
     //  std::cout << "\n--- 开始测试速度控制 ---" << std::endl;
-     sendForwardTwist(handle, -0.02, 300000); // 以0.02m/s前进3秒
+    // sendForwardTwist(handle, -0.02, 300000); // 以0.02m/s前进3秒
     //  //关闭SDK控制速度
     //  std::cout <<  VMR_enableSdkCtrlSpeed(handle, false);
     //  sleep(1);
@@ -228,6 +228,10 @@ void onExceptionStatus(const VmrRobotException& exception_data) {
     // task.forbid_rotation_on_start = true;
     // task.navi_mode = VmrNaviMode::NAVI_MODE_STRAIGHT_LINE;
     // VMR_moveTasks(handle, task);
+    // 7. 打开关闭继电器
+     VMR_controlRelay(handle, true); // 打开继电器
+     sleep(2); 
+    // VMR_controlRelay(handle, false); // 关闭继电器
     VMR_Handle_Destroy(handle);
     std::cout << "销毁资源" << std::endl;
 

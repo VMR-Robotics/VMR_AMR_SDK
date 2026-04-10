@@ -183,6 +183,23 @@ Register callbacks to receive real-time robot status.
 | `VMR_checkTaskStatus` | Query task execution result by task_id |
 | `VMR_cancelTask` | Cancel a running task |
 
+### 6. Relay Control
+
+- 打开继电器：command = 201
+- 关闭继电器：command = 202
+
+示例：
+````cpp
+vmr::RobotSDK sdk;
+sdk.init("config.ini");
+
+// 打开
+auto task_id_open = sdk.controlRelay(true);
+
+// 关闭
+auto task_id_close = sdk.controlRelay(false);
+`````
+
 ---
 
 ## V. Core Development Workflow

@@ -6,6 +6,8 @@
 #endif
 /*Initialize SDK - can pass an empty string, defaults to 127.0.0.1:9000*/
 int VMR_init(const char *cfg_file);
+/*Initialize SDK with explicit parameters*/
+int VMR_init(const char* ip, int port, const char* log_path);
 /*Create handle*/
 VMR_Handle VMR_Handle_Create();
 /*Destroy handle*/
@@ -226,5 +228,13 @@ std::string VMR_moveRelative(VMR_Handle handle, float move_dist, float rotate_an
  * @return std::string  task_id Returns not empty on success
  */
 std::string VMR_rotateInPlace(VMR_Handle handle, float rotate_angle);
+
+/**
+ * @brief Control relay (open/close)
+ * @param handle SDK handle
+ * @param enable true: open relay false: close relay 
+ * @return Task ID string; empty string indicates failure
+ */
+std::string VMR_controlRelay(VMR_Handle handle, bool enable);
 
 #endif

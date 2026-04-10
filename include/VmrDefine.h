@@ -136,7 +136,8 @@ typedef struct {
 typedef enum {
     MOVE_MODE_HEADLESS = -1,   // Headless mode (no specific orientation)
     MOVE_MODE_FORWARD = 0,     // Forward (default)
-    MOVE_MODE_BACKWARD = 1     // Backward
+    MOVE_MODE_BACKWARD = 1,    // Backward
+    MOVE_MODE_OMNI = 6         // Omni-directional movement（NAVI_MODE_STRAIGHT_LINE only）
 } VmrMoveMode;
 
 // Navigation mode
@@ -149,6 +150,8 @@ typedef struct {
   VmrPose target_pose; // Target pose for navigation
   VmrMoveMode move_mode{MOVE_MODE_HEADLESS};
   bool forbid_rotation_on_start{false};
+  bool detect_obstacle{true};
+  bool park_mode_when_task_finished{true};
   VmrNaviMode navi_mode{NAVI_MODE_POINT_TO_POINT};
 } VmrNavTask;
 
