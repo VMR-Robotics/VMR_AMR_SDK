@@ -160,6 +160,7 @@ path=/home/fr1511b/src/hontai/log/vmr_sdk.log ; SDK 运行日志存储路径
 | `VMR_registerImuCallback` | `VmrImuInfo` | 获取 IMU 姿态与加速度 |
 | `VMR_registerExceptionCallback` | `VmrRobotException` | 获取设备异常报警 |
 | `VMR_registerLiftCallback` | `VmrLiftInfo` | 获取顶升机构高度状态 |
+| `VMR_registerMoveStatusCallback` | `VmrMoveStatus` | 获取导航运行状态 |
 
 ### 4. 实时控制与配置
 
@@ -180,6 +181,16 @@ path=/home/fr1511b/src/hontai/log/vmr_sdk.log ; SDK 运行日志存储路径
 | --- | --- |
 | `VMR_checkTaskStatus` | 通过 task_id 查询任务执行结果 |
 | `VMR_cancelTask` | 取消正在执行的任务 |
+
+### 6. 继电器控制
+
+
+示例：
+
+```cpp
+VMR_controlRelay(handle, true);  // 打开
+VMR_controlRelay(handle, false); // 关闭
+```
 
 ---
 
@@ -213,6 +224,14 @@ void onLocation(const VmrLocationInfo &loc) {
 
 // 注册
 VMR_registerLocationCallback(handle, onLocation);
+```
+
+```cpp
+void onMoveStatus(const VmrMoveStatus &st) {
+    std::cout << "move_state=" << st.move_state
+              << " remaining_time=" << st.remaining_time << std::endl;
+}
+VMR_registerMoveStatusCallback(handle, onMoveStatus);
 ```
 
 ### 3. 任务下发与管理

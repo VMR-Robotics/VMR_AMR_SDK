@@ -162,6 +162,7 @@ Register callbacks to receive real-time robot status.
 | `VMR_registerImuCallback` | `VmrImuInfo` | IMU orientation and acceleration |
 | `VMR_registerExceptionCallback` | `VmrRobotException` | Device exception alerts |
 | `VMR_registerLiftCallback` | `VmrLiftInfo` | Lift mechanism height status |
+| `VMR_registerMoveStatusCallback` | `VmrMoveStatus` | Navigation move status |
 
 ### 4. Direct Control & Configuration
 
@@ -185,20 +186,11 @@ Register callbacks to receive real-time robot status.
 
 ### 6. Relay Control
 
-- 打开继电器：command = 201
-- 关闭继电器：command = 202
-
-示例：
-````cpp
-vmr::RobotSDK sdk;
-sdk.init("config.ini");
-
-// 打开
-auto task_id_open = sdk.controlRelay(true);
-
-// 关闭
-auto task_id_close = sdk.controlRelay(false);
-`````
+Example:
+```cpp
+VMR_controlRelay(handle, true);  // open
+VMR_controlRelay(handle, false); // close
+```
 
 ---
 
@@ -233,6 +225,12 @@ void onLocation(const VmrLocationInfo &loc) {
 
 // Register
 VMR_registerLocationCallback(handle, onLocation);
+
+void onMoveStatus(const VmrMoveStatus &st) {
+    std::cout << "move_state=" << st.move_state
+              << " remaining_time=" << st.remaining_time << std::endl;
+}
+VMR_registerMoveStatusCallback(handle, onMoveStatus);
 
 ```
 

@@ -84,6 +84,13 @@ void VMR_registerExceptionCallback(int handle, ExceptionCallback cb);
  * @return void
  */
 void VMR_registerLiftCallback(int handle, LiftCallback cb);
+/**
+ * @brief Register move status output callback
+ * @param handle SDK handle
+ * @param cb Move task status callback function (MoveStatusCallback type)
+ * @return void
+ */
+void VMR_registerMoveStatusCallback(int handle, MoveStatusCallback cb);
 //**************** Issue tasks via SDK *************
 /**
  * @brief Perform relocalization

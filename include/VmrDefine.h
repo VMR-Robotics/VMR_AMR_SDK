@@ -4,6 +4,7 @@
 #error "This header file is for C++ only. For C projects, please use VmrSDK_C.h."
 #endif
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 typedef struct {
@@ -131,6 +132,11 @@ typedef struct {
   double theta = 0; // Current map coordinate system angle (radians)
 } VmrPose;
 
+typedef struct {
+  double x = 0;     // Current map coordinate system x (meters)
+  double y = 0;     // Current map coordinate system y (meters)
+} VmrPosexy;
+
 
 // Movement mode
 typedef enum {
@@ -146,6 +152,13 @@ typedef enum {
     NAVI_MODE_STRAIGHT_LINE = 1     // Straight line to point (no obstacle avoidance, stop on obstacle only)
 } VmrNaviMode;
 
+// Tangent path constraint for trajectory generation
+typedef struct {
+  double start_tangent;    // Start point tangent direction (radians)
+  double end_tangent;      // End point tangent direction (radians)
+  double gravity_factor;   // Gravity adjustment factor
+} VmrTangentPath;
+
 typedef struct {
   VmrPose target_pose; // Target pose for navigation
   VmrMoveMode move_mode{MOVE_MODE_HEADLESS};
@@ -153,7 +166,32 @@ typedef struct {
   bool detect_obstacle{true};
   bool park_mode_when_task_finished{true};
   VmrNaviMode navi_mode{NAVI_MODE_POINT_TO_POINT};
+  std::optional<VmrTangentPath> tangent_path; // Optional tangent path constraint
 } VmrNavTask;
+
+
+typedef enum {
+  VMR_MOVE_WAITING = 0,
+  VMR_MOVE_INITIALIZING = 1,
+  VMR_MOVE_RUNNING = 2,
+  VMR_MOVE_PAUSED = 3,
+  VMR_MOVE_FINISHED = 4,
+  VMR_MOVE_FAILED = 5,
+  VMR_MOVE_CANCELED = 6,
+  VMR_MOVE_EXCEPTION = 7,
+  VMR_MOVE_OBSTACLE_DECELERATE = 8,  // 停障减速
+  VMR_MOVE_OBSTACLE = 9,             // 停障
+  VMR_MOVE_CANCELING = 10,           // 导航任务正在取消中
+  VMR_MOVE_FORCE_CANCELING = 11,     // 导航任务正在强制取消中
+  VMR_MOVE_FORCE_CANCELED = 12       // 导航任务强制取消
+} VmrMoveState;
+
+typedef struct {
+  uint64_t timestamp_ns;          // Timestamp (nanoseconds)
+  VmrMoveState move_state;        // Move state (enum)
+  std::vector<VmrPosexy> cur_path;  // Current path (poses)
+  double remaining_time;          // Remaining time (seconds)
+} VmrMoveStatus;
 
 
 typedef void (*LaserCallback)(const VmrLaserScan &scan);
@@ -163,5 +201,8 @@ typedef void (*ImuCallback)(const VmrImuInfo &imu_data);
 typedef void (*BatteryCallback)(const VmrBatteryInfo &battery_data);
 typedef void (*ExceptionCallback)(const VmrRobotException &exception_data);
 typedef void (*LiftCallback)(const VmrLiftInfo &left_data);
+typedef void (*MoveStatusCallback)(const VmrMoveStatus &status);
+
 typedef int VMR_Handle;
+
 #endif

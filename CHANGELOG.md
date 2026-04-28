@@ -108,3 +108,9 @@ VMR_enableSdkCtrlSpeed(handle, false);
 * **参数**: 
   - `shelf_rotate_theta`: 目标旋转角度，单位度 (°)，范围 0-360
 * **返回值**: 任务 ID 字符串，失败返回空字符串
+## SDK Update v1.2.2
+**发布日期**: 2026-04-27
+### 修复 (Fixes)
+
+* 修复任务下发返回异常 task_id (空格) 的问题
+* 修复关闭手动控制速度失败的问题
